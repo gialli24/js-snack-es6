@@ -16,9 +16,15 @@ const bikeList = [
     },
 ]
 
+/* Store DOM elements */
+const tableBodyEl = document.getElementById("tableBody");
+const alertEl = document.getElementById("alert");
+
 /* Se l'array è vuoto stampo errore */
 if (!bikeList.length) {
-    console.log("Non sono presenti bici");
+    /* console.log("Non sono presenti bici"); */
+    alertEl.innerText = "Nessuna bici presente";
+    alertEl.className = "alert alert-danger";
 
 } else {
 
@@ -28,7 +34,16 @@ if (!bikeList.length) {
     /* Ciclo l'array e leggo i pesi saltando il primo*/
     for (let i = 1; i < bikeList.length; i++) {
         const bike = bikeList[i];
-        const bikeWeight = bike.peso
+        const bikeName = bike.nome;
+        const bikeWeight = bike.peso;
+
+        /* Stampo nella tabella */
+        tableBodyEl.innerHTML += `
+            <tr>
+                <th scope="row">${bikeName}</th>
+                <td>${bikeWeight}</td>
+            </tr>
+        `
         
         /* Se il peso è il minore di quello salvato lo sostituisco */
         if (bikeWeight < lighterBike.peso) {
@@ -37,5 +52,7 @@ if (!bikeList.length) {
     }
     
     /* Stampo bici con peso minore */
-    console.log(lighterBike);
+    /* console.log(lighterBike); */
+    alertEl.innerHTML = `La bici più leggera è <strong>${lighterBike.nome}</strong>, con un peso di ${lighterBike.peso}`;
+    alertEl.className = "alert alert-secondary";
 }
